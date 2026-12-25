@@ -46,6 +46,12 @@ export const FEATURES = [
 
 export const SOFTWARE = [
   {
+    title: 'Electricity load forecasting',
+    text: 'A team project that forecasts Germany’s electricity demand a day ahead. I built the Transformer, which had the lowest validation error, 18.5% below the best baseline. On unseen test data the lead was 2.3%.',
+    tools: 'Python, PyTorch, Transformers, time series',
+    url: 'https://github.com/shicks44/AISE-4010-Section3-Group1',
+  },
+  {
     title: 'AI image classification',
     text: 'A team model that tells real photos from AI-generated ones. I helped choose the parameters and rerun the model.',
     tools: 'Python, PyTorch, ResNet-18',
@@ -56,12 +62,6 @@ export const SOFTWARE = [
     title: 'Rock paper scissors by hand gesture',
     text: 'A team project that reads hand landmarks from a photo and names each gesture with a random forest classifier.',
     tools: 'Python, MediaPipe, OpenCV, scikit-learn',
-  },
-  {
-    title: 'Fantasy basketball database',
-    text: 'A normalized MySQL database that runs a fantasy NBA league and its statistics, with a web interface on top.',
-    tools: 'MySQL, Python, Node.js',
-    url: 'https://github.com/c-caramanico/Fantasy-Project',
   },
 ];
 
@@ -132,13 +132,13 @@ export const SKILLS = [
   },
   {
     title: 'Machine learning',
-    items: ['Python', 'PyTorch', 'Hugging Face', 'DistilBERT', 'ResNet', 'transfer learning', 'VAEs', 'GANs', 'scikit-learn', 'OpenCV', 'MediaPipe', 'CUDA', 'nvprof'],
-    seen: 'See Western Cyber-Security and the image and gesture classifiers',
+    items: ['Python', 'PyTorch', 'Hugging Face', 'DistilBERT', 'Transformers', 'time-series forecasting', 'ResNet', 'transfer learning', 'VAEs', 'GANs', 'scikit-learn', 'OpenCV', 'MediaPipe', 'CUDA', 'nvprof'],
+    seen: 'See load forecasting, Western Cyber-Security and the image and gesture classifiers',
   },
   {
     title: 'Data',
     items: ['SQL', 'MySQL', 'BigQuery', 'pandas', 'NumPy', 'Matplotlib', 'Kaggle', 'Jupyter'],
-    seen: 'See the fantasy basketball database',
+    seen: 'See the electricity load forecasting model and coursework',
   },
   {
     title: 'Software',
