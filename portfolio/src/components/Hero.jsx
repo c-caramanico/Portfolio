@@ -1,52 +1,26 @@
 import { useState } from 'react';
 import { GITHUB, INTRO } from '../data';
-import { RAD, project, shadow } from '../lib/solids';
-import { HOME, arm, disc, ticks } from '../lib/machines';
-import { INK, LIME } from '../lib/colours';
-import Faces from './Faces';
+import { HOME } from '../lib/machines';
+import { LIMITS } from '../lib/reach';
+import ServoArm from './ServoArm';
 import Slider from './Slider';
 
+const HOME_YAW = 24;
 const JOINTS = [
-  ['base', 'Base', -90, 90],
-  ['shoulder', 'Shoulder', -50, 45],
-  ['elbow', 'Elbow', 0, 105],
-  ['grip', 'Gripper', 0, 100, '% open'],
+  ['base', 'Base'],
+  ['shoulder', 'Shoulder'],
+  ['elbow', 'Elbow'],
+  ['grip', 'Gripper', '% open'],
 ];
-
-function ServoArm({ pose }) {
-  const parts = arm(LIME, pose);
-  const { polys, flat } = project(parts, 24, 24);
-  const x = Math.cos(pose.base * RAD);
-  const y = Math.sin(pose.base * RAD);
-  const floor = disc(flat, 168);
-
-  return (
-    <svg
-      viewBox="-190 -284 380 362"
-      role="img"
-      aria-label="Drawing of the servo arm, posed by the sliders below"
-      className="block h-auto w-full overflow-visible"
-    >
-      <clipPath id="floor">
-        <path d={floor} />
-      </clipPath>
-      <path d={floor} fill={LIME} />
-      <path d={ticks(flat, 160, 10)} stroke={INK} strokeWidth="1.4" fill="none" />
-      <path d={shadow(parts, flat)} fill={INK} fillOpacity="0.42" clipPath="url(#floor)" />
-      <path
-        d={`M${flat([x * 128, y * 128, 0])}L${flat([x * 160, y * 160, 0])}`}
-        stroke={INK}
-        strokeWidth="6"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <Faces faces={polys} />
-    </svg>
-  );
-}
 
 export default function Hero() {
   const [pose, setPose] = useState(HOME);
+  const [yaw, setYaw] = useState(HOME_YAW);
+
+  const reset = () => {
+    setPose(HOME);
+    setYaw(HOME_YAW);
+  };
 
   return (
     <section id="top" className="gutter bg-ink pb-[clamp(48px,5vw,72px)] pt-[clamp(16px,2vw,28px)] text-white">
@@ -74,28 +48,28 @@ export default function Hero() {
           </div>
         </div>
         <div className="flex min-w-0 flex-col gap-3.5">
-          <ServoArm pose={pose} />
+          <ServoArm pose={pose} yaw={yaw} onPose={setPose} onYaw={setYaw} />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-x-5 gap-y-1">
-            {JOINTS.map(([joint, label, min, max, unit]) => (
+            {JOINTS.map(([joint, label, unit]) => (
               <Slider
                 key={joint}
                 id={joint}
                 label={label}
-                min={min}
-                max={max}
+                min={LIMITS[joint][0]}
+                max={LIMITS[joint][1]}
                 unit={unit}
-                value={pose[joint]}
+                value={Math.round(pose[joint])}
                 onChange={(value) => setPose((p) => ({ ...p, [joint]: value }))}
               />
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
             <p className="text-[15px] text-[#b9bbc0]">
-              Move the sliders to pose the arm, like the web page that runs the real one.
+              Grab the arm and drag it, or use the sliders. Drag beside it to turn the view.
             </p>
             <button
               type="button"
-              onClick={() => setPose(HOME)}
+              onClick={reset}
               className="min-h-[44px] text-[15px] underline underline-offset-4 hover:text-lime"
             >
               Reset pose

@@ -37,11 +37,22 @@ const gripPart = (m, accent, open) => {
   });
   return parts;
 };
+// Where each moving link sits for a given pose.
+export const armFrames = (pose) => {
+  const base = turnZ(pose.base);
+  const upper = chain(base, move(0, 0, 72), turnY(pose.shoulder));
+  const fore = chain(upper, move(0, 0, 98), turnY(pose.elbow));
+  return { base, upper, fore };
+};
+// Every solid remembers its link, so a drawn face can be traced back to what was grabbed.
 export const arm = (accent, pose) => {
-  const turret = turnZ(pose.base);
-  const up = chain(turret, move(0, 0, 72), turnY(pose.shoulder));
-  const fore = chain(up, move(0, 0, 98), turnY(pose.elbow));
-  return [].concat(basePart(turret, accent), shoulderPart(turret, accent), upperPart(up, accent), forePart(fore), gripPart(fore, accent, pose.grip));
+  const { base, upper, fore } = armFrames(pose);
+  const on = (link, parts) => parts.map((part) => ({ ...part, link }));
+  return [
+    ...on('base', [...basePart(base, accent), ...shoulderPart(base, accent)]),
+    ...on('upper', upperPart(upper, accent)),
+    ...on('fore', [...forePart(fore), ...gripPart(fore, accent, pose.grip)]),
+  ];
 };
 
 const wheels = (m) => [[-32, -36], [32, -36], [-32, 28], [32, 28]].map(([x, y]) => extrude(chain(m, move(x, 0, 15)), ring(15, 24), y, y + 8, 'y', DARK));

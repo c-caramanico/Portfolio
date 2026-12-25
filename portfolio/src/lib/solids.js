@@ -14,7 +14,7 @@ export const move = (x, y, z) => [1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z];
 export const turnZ = (d) => { const c = Math.cos(d * RAD), s = Math.sin(d * RAD); return [c, -s, 0, 0, s, c, 0, 0, 0, 0, 1, 0]; };
 export const turnY = (d) => { const c = Math.cos(d * RAD), s = Math.sin(d * RAD); return [c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0]; };
 export const chain = (...ms) => ms.reduce(mul);
-const at = (m, p) => [0, 4, 8].map((i) => m[i] * p[0] + m[i + 1] * p[1] + m[i + 2] * p[2] + m[i + 3]);
+export const at = (m, p) => [0, 4, 8].map((i) => m[i] * p[0] + m[i + 1] * p[1] + m[i + 2] * p[2] + m[i + 3]);
 
 // Extrude a convex outline. axis 'y': outline in x-z. axis 'z': outline in x-y.
 export const extrude = (m, outline, from, to, axis, tone) => {
@@ -89,6 +89,13 @@ export const project = (parts, yaw, pitch) => {
   const cy = Math.cos(yaw * RAD), sy = Math.sin(yaw * RAD), cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD);
   const eye = [sy * cp, -cy * cp, sp];
   const flat = (p) => [p[0] * cy + p[1] * sy, -(p[2] * cp + (-p[0] * sy + p[1] * cy) * sp)];
+  // The point on a face that is drawn at x, y. The reverse of flat().
+  const lift = (face, [x, y]) => {
+    const p = [cy * x + sy * sp * y, sy * x - cy * sp * y, -cp * y];
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const t = (face.w - dot(face.n, p)) / dot(face.n, eye);
+    return p.map((v, k) => v + eye[k] * t);
+  };
   const seen = [];
   parts.forEach((part) => {
     part.faces.forEach((f) => {
@@ -101,11 +108,11 @@ export const project = (parts, yaw, pitch) => {
       if (n[0] * c[0] + n[1] * c[1] + n[2] * c[2] < 0) n = n.map((v) => -v);
       if (n[0] * eye[0] + n[1] * eye[1] + n[2] * eye[2] <= 0.001) return;
       const lit = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
-      seen.push({ pts: f, n, w: n[0] * f[0][0] + n[1] * f[0][1] + n[2] * f[0][2], fill: shade(part.tone, 0.42 + 0.68 * lit) });
+      seen.push({ link: part.link, pts: f, n, w: n[0] * f[0][0] + n[1] * f[0][1] + n[2] * f[0][2], fill: shade(part.tone, 0.42 + 0.68 * lit) });
     });
   });
   const sorted = farToNear(seen);
-  return { polys: sorted.map((f) => ({ d: f.pts.map((p) => flat(p).map((v) => v.toFixed(2)).join(',')).join(' '), fill: f.fill })), flat, sorted, eye };
+  return { polys: sorted.map((f) => ({ d: f.pts.map((p) => flat(p).map((v) => v.toFixed(2)).join(',')).join(' '), fill: f.fill })), flat, sorted, eye, lift };
 };
 
 // Flat shadow on the floor: each part's outline dropped along the light.
