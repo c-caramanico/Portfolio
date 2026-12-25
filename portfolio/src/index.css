@@ -2,11 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink font-sans leading-normal text-white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  .page {
+    @apply mx-auto max-w-[1240px];
+  }
+
+  .gutter {
+    padding-inline: max(20px, 5vw);
+  }
+
+  /* Archivo's wider cuts, for headings. */
+  .wide-md {
+    font-stretch: 109%;
+  }
+
+  .wide-lg {
+    font-stretch: 112%;
+  }
+
+  .wide-xl {
+    font-stretch: 116%;
+  }
 }
