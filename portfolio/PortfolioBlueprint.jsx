@@ -28,47 +28,92 @@ const NAV_ITEMS = [
 // EDIT ME — most recent first. Add or remove entries; the timeline renders however many are here.
 const EXPERIENCE = [
   {
-    company: 'COMPANY NAME',
-    title: 'JOB TITLE',
-    dates: 'MONTH YYYY — PRESENT',
+    company: 'MPW Enterprises',
+    title: 'Boat Detailer',
+    dates: 'June 2022 — June 2024',
     points: [
-      'Describe a key, measurable achievement — what you built, improved, or shipped.',
-      'Describe a second achievement, ideally with a number (%, hours saved, units, tolerance, etc.).',
+      'Performed detailing and light maintenance on client vessels, maintaining high standards for finish quality and attention to detail.',
+      'Trusted with independent boat deliveries, safely transporting client vessels between locations.',
     ],
   },
   {
-    company: 'COMPANY NAME',
-    title: 'JOB TITLE',
-    dates: 'MONTH YYYY — MONTH YYYY',
+    company: 'SPY Ciderhouse & Distillery',
+    title: 'Regional Sales & Distribution Rep',
+    dates: 'June 2024 — August 2026',
     points: [
-      'Describe a key, measurable achievement — what you built, improved, or shipped.',
-      'Describe a second achievement, ideally with a number (%, hours saved, units, tolerance, etc.).',
+      'Independently managed sales and inventory tracking for the Muskoka region, reporting figures to distillery management for reconciliation.',
+      'Managed inventory and sales tracking independently, generating $Generated $33,000 in sales across 50 farmers markets as the sole distributor for the Muskoka region. in revenue across [X] markets per [week/month].',
     ],
   },
 ];
 
 // EDIT ME — placeholders only. Swap in real projects; the grid and card layout need no changes.
 const PROJECTS = [
-  { name: 'PROJECT_NAME_01', description: 'One or two lines on the problem this project solved and your role in it.', tags: ['TAG_01', 'TAG_02', 'TAG_03'] },
-  { name: 'PROJECT_NAME_02', description: 'One or two lines on the problem this project solved and your role in it.', tags: ['TAG_01', 'TAG_02'] },
-  { name: 'PROJECT_NAME_03', description: 'One or two lines on the problem this project solved and your role in it.', tags: ['TAG_01', 'TAG_02', 'TAG_03'] },
+  { name: 'Servo_Arm', description: '3-axis servo arm with an ESP32 web interface for wireless pick-and-place control.', tags: ['Fusion360', 'C++', 'ESP32'], image: 'Arm.png' },
+  { name: 'Eraser_Sorter', description: 'Two-robot system that collects and colour-sorts erasers autonomously in under 120 seconds.', tags: ['Solidworks', 'C++', 'ESP32'], image: '' },
+  { name: 'PROJECT_NAME_03', description: 'One or two lines on the problem this project solved and your role in it.', tags: ['TAG_01', 'TAG_02', 'TAG_03'], image: '' },
 ];
 
+// EDIT ME — grouped like a BOM (Bill of Materials): each group renders as its own
+// compact spec table. Add/remove groups or items freely; the layout adapts.
 const SKILLS = [
-  { name: 'C++', category: 'Language' },
-  { name: 'Python', category: 'Language' },
-  { name: 'PyTorch', category: 'Framework' },
-  { name: 'SolidWorks', category: 'CAD / Design' },
-  { name: 'MATLAB', category: 'Analysis' },
-  { name: 'ESP32', category: 'Embedded / Hardware' },
-  { name: 'Git', category: 'Tooling' },
+  {
+    group: 'Languages',
+    items: [
+      { name: 'C / C++', detail: '' },
+      { name: 'Python', detail: '' },
+      { name: 'MATLAB', detail: '' },
+      { name: 'SQL', detail: '' },
+    ],
+  },
+  {
+    group: 'Embedded Systems & Hardware Integration',
+    items: [
+      { name: 'ESP32 Microcontrollers', detail: '' },
+      { name: 'Communication Protocols', detail: 'I2C, UART' },
+      { name: 'Actuator & Motor Control', detail: 'PWM, DC Motor Drivers, Micro Servos' },
+      { name: 'Sensor Integration', detail: 'RGBC Color Sensors, Optical/Digital Inputs' },
+      { name: 'Hardware Interrupts & Timers', detail: 'ISRs' },
+    ],
+  },
+  {
+    group: 'Machine Learning & Data Science',
+    items: [
+      { name: 'PyTorch', detail: '' },
+      { name: 'Deep Learning Architectures', detail: 'CNNs, ResNet, VAEs, GANs' },
+      { name: 'Transfer Learning & Image Classification', detail: '' },
+      { name: 'Classical ML', detail: 'Scikit-Learn, Random Forests' },
+      { name: 'Computer Vision', detail: 'OpenCV, MediaPipe' },
+      { name: 'Data Manipulation & Numerical Computing', detail: 'NumPy, Pandas' },
+      { name: 'BigQuery', detail: 'Cloud SQL & Data Extraction' },
+    ],
+  },
+  {
+    group: 'CAD, Simulation & Rapid Prototyping',
+    items: [
+      { name: 'SolidWorks', detail: '3D Modeling, Assemblies, Drawing Generation' },
+      { name: 'Finite Element Analysis', detail: 'Static Stress Analysis, Mesh Convergence' },
+      { name: 'Fusion 360', detail: 'Mechanical Mechanism & Gear Design' },
+      { name: 'Additive Manufacturing / 3D Printing', detail: 'FDM Slicing, Bambu Studio, Print Tolerances & Mechanical Fit' },
+    ],
+  },
+  {
+    group: 'High-Performance Computing & Software Tools',
+    items: [
+      { name: 'CUDA', detail: 'Batched Kernels, Unified Memory, GPU Acceleration' },
+      { name: 'NVIDIA Profiling', detail: 'nvprof' },
+      { name: 'Git & GitHub', detail: 'Distributed Version Control, Collaboration' },
+      { name: 'VS Code', detail: '' },
+    ],
+  },
 ];
 
-// EDIT ME — LinkedIn, GitHub, and Instagram are placeholders; email defaults to your account address.
+// EDIT ME — LinkedIn, GitHub, Instagram, and YouTube are placeholders; email defaults to your account address.
 const SOCIALS = {
-  linkedin: '#', // e.g. https://linkedin.com/in/yourname
-  github: '#', // e.g. https://github.com/yourname
+  linkedin: 'https://www.linkedin.com/in/ccaramanico/', // e.g. https://linkedin.com/in/yourname
+  github: 'https://github.com/c-caramanico', // e.g. https://github.com/c-caramanico
   instagram: '#', // e.g. https://instagram.com/yourname
+  youtube: 'https://www.youtube.com/@TC3Builds', // e.g. https://youtube.com/@yourname
   email: 'ccaramanico3@gmail.com',
 };
 
@@ -412,7 +457,11 @@ function ProjectCard({ project, index, total }) {
         </span>
       </div>
 
-      <IsometricPlaceholder />
+      {project.image ? (
+  <img src={project.image} alt={project.name} className="w-full h-48 object-cover border-b-2 border-stone-800" />
+) : (
+  <IsometricPlaceholder />
+)}
 
       <div className="flex flex-1 flex-col gap-3 px-4 pb-5">
         <h3 className="break-words font-display text-xl font-bold uppercase tracking-tight text-stone-900">{project.name}</h3>
@@ -449,38 +498,56 @@ function ProjectsSection() {
 
 /* ───────────────────────── skills ───────────────────────── */
 
+function SkillGroupTable({ group, index }) {
+  const label = RULER_LETTERS[index] ?? String(index + 1);
+
+  return (
+    <div className="flex flex-col border-2 border-stone-800 bg-stone-100">
+      <div className="flex items-center justify-between border-b-2 border-stone-800 bg-stone-200/50 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-stone-600">
+        <span>Table {label}</span>
+        <span>{group.group}</span>
+      </div>
+
+      <table className="w-full border-collapse text-left font-mono text-sm">
+        <caption className="sr-only">{group.group} skills and tools, listed as a specification table</caption>
+        <thead>
+          <tr className="border-b border-stone-800/30 bg-stone-200/30">
+            <th scope="col" className="px-3 py-2 text-[10px] uppercase tracking-widest text-stone-600">
+              No.
+            </th>
+            <th scope="col" className="px-3 py-2 text-[10px] uppercase tracking-widest text-stone-600">
+              Designation
+            </th>
+            <th scope="col" className="px-3 py-2 text-[10px] uppercase tracking-widest text-stone-600">
+              Spec
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {group.items.map((item, i) => (
+            <tr key={item.name} className="border-b border-stone-300 odd:bg-stone-200/20 last:border-b-0">
+              <td className="px-3 py-2 align-top text-stone-600">{String(i + 1).padStart(2, '0')}</td>
+              <td className="px-3 py-2 align-top font-semibold text-stone-900">{item.name}</td>
+              <td className="px-3 py-2 align-top text-stone-600">{item.detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function SkillsSection() {
   return (
     <section id="skills" aria-labelledby="skills-heading" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading figNo="04" id="skills-heading" title="Skills" />
 
-        <div className="overflow-x-auto border-2 border-stone-800">
-          <table className="w-full min-w-[420px] border-collapse text-left font-mono text-sm">
-            <caption className="sr-only">Skills and tools, listed as a specification table</caption>
-            <thead>
-              <tr className="border-b-2 border-stone-800 bg-stone-200/50">
-                <th scope="col" className="px-4 py-3 text-xs uppercase tracking-widest text-stone-600">
-                  Item No.
-                </th>
-                <th scope="col" className="px-4 py-3 text-xs uppercase tracking-widest text-stone-600">
-                  Designation
-                </th>
-                <th scope="col" className="px-4 py-3 text-xs uppercase tracking-widest text-stone-600">
-                  Category
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {SKILLS.map((skill, i) => (
-                <tr key={skill.name} className="border-b border-stone-300 odd:bg-stone-200/30 last:border-b-0">
-                  <td className="px-4 py-3 text-stone-600">{String(i + 1).padStart(2, '0')}</td>
-                  <td className="px-4 py-3 font-semibold text-stone-900">{skill.name}</td>
-                  <td className="px-4 py-3 text-stone-600">{skill.category}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        {/* SKILLS array is defined at the top of this file — add groups or items there, the grid picks them up automatically. */}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {SKILLS.map((group, i) => (
+            <SkillGroupTable key={group.group} group={group} index={i} />
+          ))}
         </div>
       </div>
     </section>
@@ -488,10 +555,10 @@ function SkillsSection() {
 }
 
 /* ───────────────────────── social icons ─────────────────────────
-   lucide-react ships generic UI icons only — GitHub/LinkedIn/Instagram
-   logos are deliberately excluded upstream, so these three are drawn
-   by hand at the same 24x24 / round-cap stroke grammar as the rest of
-   the lucide set, sized and colored exactly like a lucide icon. */
+   lucide-react ships generic UI icons only — GitHub/LinkedIn/Instagram/
+   YouTube logos are deliberately excluded upstream, so these four are
+   drawn by hand at the same 24x24 / round-cap stroke grammar as the
+   rest of the lucide set, sized and colored exactly like a lucide icon. */
 
 function GithubIcon(props) {
   return (
@@ -521,6 +588,15 @@ function InstagramIcon(props) {
   );
 }
 
+function YoutubeIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect x="2" y="5" width="20" height="14" rx="5" ry="5" />
+      <path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 /* ───────────────────────── footer ───────────────────────── */
 
 function Footer() {
@@ -546,6 +622,9 @@ function Footer() {
             </a>
             <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={iconLinkClasses}>
               <InstagramIcon className="h-5 w-5" strokeWidth={1.75} />
+            </a>
+            <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className={iconLinkClasses}>
+              <YoutubeIcon className="h-5 w-5" strokeWidth={1.75} />
             </a>
             <a href={`mailto:${SOCIALS.email}`} aria-label="Email" className={iconLinkClasses}>
               <Mail className="h-5 w-5" strokeWidth={1.75} />
