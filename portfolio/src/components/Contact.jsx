@@ -30,22 +30,18 @@ const ICONS = {
 
 export default function Contact() {
   return (
-    <>
-      <section id="contact" aria-labelledby="contact-title" className="gutter bg-lime py-section text-ink">
-        <div className="page flex flex-col items-start gap-8">
-          <h2 id="contact-title" className="wide-xl text-[clamp(36px,5vw,64px)] font-bold leading-none tracking-[-0.02em]">
-            Contact
-          </h2>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="text-[clamp(21px,3.4vw,44px)] font-semibold leading-[1.2] underline decoration-2 underline-offset-[0.18em] [overflow-wrap:anywhere]"
-          >
-            {EMAIL}
-          </a>
-        </div>
-      </section>
-      <footer className="gutter bg-ink pb-8 pt-10 text-[#c4c6ca]">
-        <div className="page flex flex-col gap-[26px]">
+    <footer id="contact" className="gutter bg-ink pb-8 pt-[clamp(40px,4vw,56px)] text-[#c4c6ca]">
+      <div className="page flex flex-col gap-8">
+        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
+          <div className="flex flex-col items-start gap-1">
+            <h2 className="wide-lg text-[28px] font-bold leading-[1.15] text-lime">Contact</h2>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="flex min-h-[44px] items-center text-[18px] text-white underline underline-offset-4 hover:text-lime"
+            >
+              {EMAIL}
+            </a>
+          </div>
           <ul className="flex flex-wrap gap-3.5">
             {SOCIALS.map(([name, url]) => (
               <li key={name}>
@@ -70,9 +66,9 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-          <p className="text-[15px]">Christian Caramanico, {new Date().getFullYear()}</p>
         </div>
-      </footer>
-    </>
+        <p className="text-[15px]">Christian Caramanico, {new Date().getFullYear()}</p>
+      </div>
+    </footer>
   );
 }
