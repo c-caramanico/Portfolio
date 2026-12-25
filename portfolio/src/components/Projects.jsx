@@ -23,14 +23,16 @@ const ART = {
     </svg>
   ),
   arm: (
-    <img
-      src={modelImage('v1-still')}
-      alt="Fusion 360 model of the servo arm"
-      width="1280"
-      height="1024"
-      loading="lazy"
-      className="block h-auto w-full p-[4%]"
-    />
+    <div className="p-[4%]">
+      <img
+        src={modelImage('v1-still')}
+        alt="Fusion 360 model of the servo arm"
+        width="1280"
+        height="1024"
+        loading="lazy"
+        className="block h-auto w-full"
+      />
+    </div>
   ),
 };
 
